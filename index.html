@@ -4,6 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>기사 한 장으로 만드는 우리 반 맞춤 수업 · 실습 웹</title>
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://snu.peace.re.kr/">
+<meta property="og:title" content="기사 한 장으로 만드는 우리 반 맞춤 수업 · 실습 웹">
+<meta property="og:description" content="2026 직업계고 기초학력 교육 역량 강화 연수 · 에듀테크를 활용한 기초학력 지도 · 2027. 1. 13.(수) 손평화">
+<meta property="og:image" content="https://snu.peace.re.kr/og.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="description" content="2026 직업계고 기초학력 교육 역량 강화 연수 실습 웹 · 기사 한 장으로 만드는 우리 반 맞춤 수업">
+
 <style>
 :root{
  --sky:#f5f6ff;--sky2:#e6e8ff;--sky3:#b8bfff;--blue:#5a55f5;--blue-d:#3c37c9;
@@ -252,12 +262,11 @@ ul.plain li,ol.plain li{margin:4px 0}
 @keyframes cvbob{50%{transform:translateY(-6px)}}
 @media print{#cover{display:none!important}}
 /* cover motion */
-#cover .badge,#cover h1 .l1,#cover h1 em,#cover .sub,#cover .art,#cover .go,#cover .meta2{opacity:0;animation:cvUp .7s cubic-bezier(.2,.8,.2,1) forwards}
+#cover .badge,#cover h1 .l1,#cover h1 em,#cover .sub,#cover .go,#cover .meta2{opacity:0;animation:cvUp .7s cubic-bezier(.2,.8,.2,1) forwards}
 #cover .badge{animation-name:cvDrop;animation-delay:.05s}
 #cover h1 .l1{display:inline-block;animation-delay:.2s}
 #cover h1 em{display:inline-block;animation:cvPop .7s cubic-bezier(.3,1.6,.4,1) .45s forwards}
 #cover .sub{animation-delay:.65s}
-#cover .art{animation-delay:.8s}
 #cover .words span{opacity:0;display:inline-block;animation:cvPop .5s cubic-bezier(.3,1.7,.4,1) forwards}
 #cover .words span:nth-child(1){animation-delay:1.5s}#cover .words span:nth-child(2){animation-delay:1.62s}#cover .words span:nth-child(3){animation-delay:1.74s}#cover .words span:nth-child(4){animation-delay:1.86s}#cover .words span:nth-child(5){animation-delay:1.98s}
 #cover .go{animation:cvUp .6s ease 2.2s forwards,cvPulse 1.8s ease-in-out 3s infinite}
@@ -281,6 +290,17 @@ ul.plain li,ol.plain li{margin:4px 0}
 @keyframes cvPulse{0%,100%{box-shadow:0 6px 0 var(--blue-d),0 14px 30px rgba(90,85,245,.35)}50%{box-shadow:0 6px 0 var(--blue-d),0 14px 44px rgba(90,85,245,.6)}}
 @keyframes cvTw{0%,100%{opacity:0;transform:scale(.4)}50%{opacity:1;transform:scale(1)}}
 @keyframes cvDrift{to{transform:translate(60px,40px) scale(1.15)}}
+
+#cover .scene{position:relative;width:min(560px,92vw);height:min(250px,42vw);margin:22px auto 14px}
+#cover .scene img{position:absolute;bottom:0;filter:drop-shadow(0 8px 10px rgba(30,33,64,.12))}
+#cover .sc-school{left:50%;width:44%;transform:translateX(-50%);opacity:0;animation:scSchool .8s cubic-bezier(.2,.9,.3,1) .9s forwards}
+#cover .sc-teacher{left:4%;height:92%;opacity:0;animation:scLeft .7s cubic-bezier(.3,1.4,.5,1) 1.25s forwards,scBob 2.6s ease-in-out 2.4s infinite}
+#cover .sc-students{right:2%;height:88%;opacity:0;animation:scRight .7s cubic-bezier(.3,1.4,.5,1) 1.45s forwards,scBob 2.6s ease-in-out 2.9s infinite}
+#cover .sc-spk{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+@keyframes scSchool{from{opacity:0;transform:translate(-50%,30px) scale(.85)}to{opacity:1;transform:translate(-50%,0) scale(1)}}
+@keyframes scLeft{from{opacity:0;transform:translateX(-60px)}to{opacity:1;transform:none}}
+@keyframes scRight{from{opacity:0;transform:translateX(60px)}to{opacity:1;transform:none}}
+@keyframes scBob{50%{transform:translateY(-6px)}}
 @media (prefers-reduced-motion:reduce){#cover *{animation:none!important;opacity:1!important;transform:none!important}}
 
 </style>
@@ -292,20 +312,12 @@ ul.plain li,ol.plain li{margin:4px 0}
   <span class="badge">2026 직업계고 기초학력 교육 역량 강화 연수</span>
   <h1><span class="l1">기사 한 장으로 만드는</span><br><em>우리 반 맞춤 수업</em></h1>
   <div class="sub">에듀테크를 활용한 기초학력 지도</div>
-  <svg class="art" viewBox="0 0 320 190" aria-hidden="true">
-   <ellipse cx="160" cy="176" rx="130" ry="10" fill="#e3e2ff"/>
-   <g class="bob">
-    <rect x="96" y="78" width="128" height="94" rx="10" fill="#fff" stroke="#5a55f5" stroke-width="5"/>
-    <path class="roof" d="M84 84 L160 26 L236 84" fill="#ffd43b" stroke="#5a55f5" stroke-width="5" stroke-linejoin="round"/>
-    <rect x="146" y="118" width="30" height="54" rx="5" fill="#b8bfff" stroke="#5a55f5" stroke-width="4"/>
-    <circle cx="170" cy="146" r="3" fill="#5a55f5"/>
-    <rect class="win win1" x="110" y="100" width="26" height="24" rx="4" fill="#e6e8ff" stroke="#5a55f5" stroke-width="4"/>
-    <rect class="win win2" x="186" y="100" width="26" height="24" rx="4" fill="#e6e8ff" stroke="#5a55f5" stroke-width="4"/>
-   </g>
-   <g transform="translate(250 96) rotate(-8)"><g class="paper"><rect x="0" y="0" width="54" height="66" rx="6" fill="#fff" stroke="#6a6f8e" stroke-width="3"/><path d="M8 12h38M8 22h38M8 32h26M8 42h34M8 52h22" stroke="#b8bfff" stroke-width="4" stroke-linecap="round"/><text x="27" y="-6" text-anchor="middle" font-size="13" font-weight="900" fill="#6a6f8e">기사</text></g></g>
-   <g transform="translate(36 104)"><g class="chk"><circle cx="18" cy="18" r="18" fill="#12b886"/><path d="M10 18l6 6 11-12" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g></g>
-   <path class="spk" d="M70 30l4 10 10 4-10 4-4 10-4-10-10-4 10-4z" fill="#ffd43b"/><path class="spk s2" d="M262 40l3 7 7 3-7 3-3 7-3-7-7-3 7-3z" fill="#5a55f5"/><path class="spk s3" d="M30 70l3 6 6 3-6 3-3 6-3-6-6-3 6-3z" fill="#12b886"/>
-  </svg>
+  <div class="art scene" aria-hidden="true">
+   <img class="sc-school" src="ch_school.png" alt="">
+   <img class="sc-teacher" src="ch_teacher.png" alt="">
+   <img class="sc-students" src="ch_students.png" alt="">
+   <svg class="sc-spk" viewBox="0 0 320 190"><path class="spk" d="M60 40l4 10 10 4-10 4-4 10-4-10-10-4 10-4z" fill="#ffd43b"/><path class="spk s2" d="M262 30l3 7 7 3-7 3-3 7-3-7-7-3 7-3z" fill="#5a55f5"/><path class="spk s3" d="M160 12l3 6 6 3-6 3-3 6-3-6-6-3 6-3z" fill="#12b886"/></svg>
+  </div>
   <div class="words"><span>불편</span><span>셋방</span><span>좋은 기준</span><span>솔직하게</span><span>물어봐 줘</span></div>
   <button class="go" type="button" id="cover-go">입장하기 🏠</button>
   <div class="meta2">2027. 1. 13.(수) 11:00~12:50 · 강사 손평화</div>
