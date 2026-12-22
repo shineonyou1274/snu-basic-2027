@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>기사 한 장으로 만드는 내 반 맞춤 수업 · 실습 웹</title>
+<title>기사 한 장으로 만드는 우리 반 맞춤 수업 · 실습 웹</title>
 <style>
 :root{
  --sky:#f5f6ff;--sky2:#e6e8ff;--sky3:#b8bfff;--blue:#5a55f5;--blue-d:#3c37c9;
@@ -233,7 +233,7 @@ ul.plain li,ol.plain li{margin:4px 0}
 }
 
 /* cover */
-#cover{position:fixed;inset:0;z-index:3000;display:flex;align-items:center;justify-content:center;padding:24px;
+#cover{position:fixed;inset:0;z-index:3000;overflow:hidden;display:flex;align-items:center;justify-content:center;padding:24px;
  background:radial-gradient(1200px 600px at 15% 10%,#ffe9a8 0,transparent 55%),radial-gradient(900px 600px at 90% 90%,#d9dcff 0,transparent 60%),linear-gradient(160deg,#f6f5ff 0%,#ecebff 55%,#fff7e0 100%);
  transition:opacity .5s ease,transform .5s ease}
 #cover.hide{opacity:0;transform:scale(1.03);pointer-events:none}
@@ -251,26 +251,60 @@ ul.plain li,ol.plain li{margin:4px 0}
 #cover .art .bob{animation:cvbob 2.4s ease-in-out infinite}
 @keyframes cvbob{50%{transform:translateY(-6px)}}
 @media print{#cover{display:none!important}}
+/* cover motion */
+#cover .badge,#cover h1 .l1,#cover h1 em,#cover .sub,#cover .art,#cover .go,#cover .meta2{opacity:0;animation:cvUp .7s cubic-bezier(.2,.8,.2,1) forwards}
+#cover .badge{animation-name:cvDrop;animation-delay:.05s}
+#cover h1 .l1{display:inline-block;animation-delay:.2s}
+#cover h1 em{display:inline-block;animation:cvPop .7s cubic-bezier(.3,1.6,.4,1) .45s forwards}
+#cover .sub{animation-delay:.65s}
+#cover .art{animation-delay:.8s}
+#cover .words span{opacity:0;display:inline-block;animation:cvPop .5s cubic-bezier(.3,1.7,.4,1) forwards}
+#cover .words span:nth-child(1){animation-delay:1.5s}#cover .words span:nth-child(2){animation-delay:1.62s}#cover .words span:nth-child(3){animation-delay:1.74s}#cover .words span:nth-child(4){animation-delay:1.86s}#cover .words span:nth-child(5){animation-delay:1.98s}
+#cover .go{animation:cvUp .6s ease 2.2s forwards,cvPulse 1.8s ease-in-out 3s infinite}
+#cover .meta2{animation-delay:2.35s}
+#cover .roof{transform-box:fill-box;transform-origin:center bottom;transform:translateY(-60px);opacity:0;animation:cvRoof .6s cubic-bezier(.3,1.5,.5,1) 1.05s forwards}
+#cover .win{animation:cvLight .5s ease forwards}
+#cover .win1{animation-delay:1.45s}#cover .win2{animation-delay:1.6s}
+#cover .paper{transform-box:fill-box;transform-origin:center;opacity:0;animation:cvFly .9s cubic-bezier(.2,.9,.3,1) 1.2s forwards,cvFloat 3s ease-in-out 2.2s infinite}
+#cover .chk{transform-box:fill-box;transform-origin:center;transform:scale(0);animation:cvPop2 .45s cubic-bezier(.3,1.8,.4,1) 1.75s forwards}
+#cover .spk{transform-box:fill-box;transform-origin:center;opacity:0;animation:cvTw 2.2s ease-in-out infinite}
+#cover .spk.s2{animation-delay:.7s}#cover .spk.s3{animation-delay:1.4s}
+#cover .blob{position:absolute;border-radius:50%;filter:blur(40px);opacity:.55;animation:cvDrift 12s ease-in-out infinite alternate;pointer-events:none}
+@keyframes cvUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+@keyframes cvDrop{from{opacity:0;transform:translateY(-30px)}to{opacity:1;transform:none}}
+@keyframes cvPop{0%{opacity:0;transform:scale(.6)}100%{opacity:1;transform:scale(1)}}
+@keyframes cvPop2{to{transform:scale(1)}}
+@keyframes cvRoof{to{opacity:1;transform:none}}
+@keyframes cvLight{to{fill:#ffe48a}}
+@keyframes cvFly{from{opacity:0;transform:translate(60px,-40px) rotate(25deg)}to{opacity:1;transform:none}}
+@keyframes cvFloat{50%{transform:translateY(-7px) rotate(-3deg)}}
+@keyframes cvPulse{0%,100%{box-shadow:0 6px 0 var(--blue-d),0 14px 30px rgba(90,85,245,.35)}50%{box-shadow:0 6px 0 var(--blue-d),0 14px 44px rgba(90,85,245,.6)}}
+@keyframes cvTw{0%,100%{opacity:0;transform:scale(.4)}50%{opacity:1;transform:scale(1)}}
+@keyframes cvDrift{to{transform:translate(60px,40px) scale(1.15)}}
+@media (prefers-reduced-motion:reduce){#cover *{animation:none!important;opacity:1!important;transform:none!important}}
+
 </style>
 </head>
 <body>
 <div id="cover" role="dialog" aria-label="표지">
- <div class="cv">
+ <div class="blob" style="width:340px;height:340px;background:#ffd43b;left:-80px;top:-60px"></div><div class="blob" style="width:420px;height:420px;background:#b8bfff;right:-120px;bottom:-120px;animation-delay:-6s"></div>
+ <div class="cv" style="position:relative">
   <span class="badge">2026 직업계고 기초학력 교육 역량 강화 연수</span>
-  <h1>기사 한 장으로 만드는<br><em>내 반 맞춤 수업</em></h1>
+  <h1><span class="l1">기사 한 장으로 만드는</span><br><em>우리 반 맞춤 수업</em></h1>
   <div class="sub">에듀테크를 활용한 기초학력 지도</div>
   <svg class="art" viewBox="0 0 320 190" aria-hidden="true">
    <ellipse cx="160" cy="176" rx="130" ry="10" fill="#e3e2ff"/>
    <g class="bob">
     <rect x="96" y="78" width="128" height="94" rx="10" fill="#fff" stroke="#5a55f5" stroke-width="5"/>
-    <path d="M84 84 L160 26 L236 84" fill="#ffd43b" stroke="#5a55f5" stroke-width="5" stroke-linejoin="round"/>
+    <path class="roof" d="M84 84 L160 26 L236 84" fill="#ffd43b" stroke="#5a55f5" stroke-width="5" stroke-linejoin="round"/>
     <rect x="146" y="118" width="30" height="54" rx="5" fill="#b8bfff" stroke="#5a55f5" stroke-width="4"/>
     <circle cx="170" cy="146" r="3" fill="#5a55f5"/>
-    <rect x="110" y="100" width="26" height="24" rx="4" fill="#e6e8ff" stroke="#5a55f5" stroke-width="4"/>
-    <rect x="186" y="100" width="26" height="24" rx="4" fill="#e6e8ff" stroke="#5a55f5" stroke-width="4"/>
+    <rect class="win win1" x="110" y="100" width="26" height="24" rx="4" fill="#e6e8ff" stroke="#5a55f5" stroke-width="4"/>
+    <rect class="win win2" x="186" y="100" width="26" height="24" rx="4" fill="#e6e8ff" stroke="#5a55f5" stroke-width="4"/>
    </g>
-   <g transform="translate(250 96) rotate(-8)"><rect x="0" y="0" width="54" height="66" rx="6" fill="#fff" stroke="#6a6f8e" stroke-width="3"/><path d="M8 12h38M8 22h38M8 32h26M8 42h34M8 52h22" stroke="#b8bfff" stroke-width="4" stroke-linecap="round"/><text x="27" y="-6" text-anchor="middle" font-size="13" font-weight="900" fill="#6a6f8e">기사</text></g>
-   <g transform="translate(36 104)"><circle cx="18" cy="18" r="18" fill="#12b886"/><path d="M10 18l6 6 11-12" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>
+   <g transform="translate(250 96) rotate(-8)"><g class="paper"><rect x="0" y="0" width="54" height="66" rx="6" fill="#fff" stroke="#6a6f8e" stroke-width="3"/><path d="M8 12h38M8 22h38M8 32h26M8 42h34M8 52h22" stroke="#b8bfff" stroke-width="4" stroke-linecap="round"/><text x="27" y="-6" text-anchor="middle" font-size="13" font-weight="900" fill="#6a6f8e">기사</text></g></g>
+   <g transform="translate(36 104)"><g class="chk"><circle cx="18" cy="18" r="18" fill="#12b886"/><path d="M10 18l6 6 11-12" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g></g>
+   <path class="spk" d="M70 30l4 10 10 4-10 4-4 10-4-10-10-4 10-4z" fill="#ffd43b"/><path class="spk s2" d="M262 40l3 7 7 3-7 3-3 7-3-7-7-3 7-3z" fill="#5a55f5"/><path class="spk s3" d="M30 70l3 6 6 3-6 3-3 6-3-6-6-3 6-3z" fill="#12b886"/>
   </svg>
   <div class="words"><span>불편</span><span>셋방</span><span>좋은 기준</span><span>솔직하게</span><span>물어봐 줘</span></div>
   <button class="go" type="button" id="cover-go">입장하기 🏠</button>
@@ -279,14 +313,14 @@ ul.plain li,ol.plain li{margin:4px 0}
 </div>
 <div class="topbar">
  <button class="hb" type="button" id="hb" aria-label="메뉴 열기">☰</button>
- <div class="tt" id="tt">기사 한 장으로 만드는 내 반 맞춤 수업</div>
+ <div class="tt" id="tt">기사 한 장으로 만드는 우리 반 맞춤 수업</div>
 </div>
 <div class="scrim" id="scrim"></div>
 <div class="app">
 <aside class="side" id="side">
  <div class="brand">
   <span class="k">실습 웹</span>
-  <h1>기사 한 장으로 만드는<br>내 반 맞춤 수업</h1>
+  <h1>기사 한 장으로 만드는<br>우리 반 맞춤 수업</h1>
   <p>2026학년도 직업계고 기초학력 교육 역량 강화 연수<br>강사 손평화</p>
  </div>
  <nav class="nav" id="nav">
@@ -310,7 +344,7 @@ ul.plain li,ol.plain li{margin:4px 0}
 
 <!-- 1 시작 -->
 <section id="s-start" data-title="시작">
- <h2><span class="no">1</span>기사 한 장으로 만드는 내 반 맞춤 수업</h2>
+ <h2><span class="no">1</span>기사 한 장으로 만드는 우리 반 맞춤 수업</h2>
  <div class="meta">에듀테크를 활용한 기초학력 지도 역량 강화 · 2027. 1. 13.(수) 11:00~12:50 · 서울대 농생대 교육연수원 · 손평화</div>
  <p class="lead">오늘은 <b>수학 「휴대폰 요금제」 기사 한 개</b>로 처음부터 끝까지 시연합니다. 선생님은 같은 순서를 <b>내 교과 기사</b>로 따라 하시면 됩니다.</p>
 
@@ -640,7 +674,7 @@ ul.plain li,ol.plain li{margin:4px 0}
 
  <div class="step">
   <div class="lab"><span class="num">3단계</span>깎기 <span class="word">좋은 기준</span></div>
-  <div class="prompt"><div class="bar"><span>공통 (내 반에 맞게 고쳐 쓰기)</span><button class="copy" type="button" data-target="p3-3">복사</button></div>
+  <div class="prompt"><div class="bar"><span>공통 (우리 반에 맞게 고쳐 쓰기)</span><button class="copy" type="button" data-target="p3-3">복사</button></div>
 <pre id="p3-3">좋은 결과의 기준은 이거야.
 - 문제는 기사 내용만 쓰기
 - 방 하나에 문제 하나, 한 문장에 한 내용
