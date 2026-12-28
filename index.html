@@ -1604,8 +1604,10 @@ var LINKS = {
 </script>
 <script>
 (function(){var c=document.getElementById('cover');if(!c)return;
+ /* 특정 메뉴 주소(#p3 등)로 들어오면 표지 없이 그 자리로, 표지에서 입장하면 언제나 1번부터 */
+ if(location.hash.length>1&&!/[?&]cover/.test(location.search)){c.remove();return}
  try{if(sessionStorage.getItem('snu-cover-seen')==='1'&&!/[?&]cover/.test(location.search)){c.remove();return}}catch(e){}
- function go(){c.classList.add('hide');try{sessionStorage.setItem('snu-cover-seen','1')}catch(e){}setTimeout(function(){c.remove()},550)}
+ function go(){location.hash='#start';c.classList.add('hide');try{sessionStorage.setItem('snu-cover-seen','1')}catch(e){}setTimeout(function(){c.remove()},550)}
  document.getElementById('cover-go').addEventListener('click',go);
  document.addEventListener('keydown',function k(e){if(e.key==='Enter'&&document.getElementById('cover')){go();document.removeEventListener('keydown',k)}});
 })();
